@@ -1,16 +1,20 @@
 # Garment measurements on a Shopify product page
 
-A block of code to paste into your theme. It adds a table with the measurements of the garment for
-each size, and a link to download them as a [Cut Profile](https://agiofit.org/).
+A block of code to paste into your theme. It adds a button to find one's size, a table with the
+measurements of the garment for each size, and a link to download them as a
+[Cut Profile](https://agiofit.org/).
 
-<img src="screenshot.png" width="360" alt="The table on a phone: collar, shoulders, chest, waist and sleeve for sizes 39 to 42, each with a line that says where it is measured, then a link to download the measurements.">
+<img src="screenshot.png" width="360" alt="The block on a phone: the button Find my size with the Agio Fit logo, then the table with collar, shoulders, chest, waist and sleeve for sizes 39 to 42, each with a line that says where it is measured, then a link to download the measurements.">
 
 - **Your customers** see how big the garment is, and where each measurement is taken. They can
   compare it with a shirt they already own.
-- **The file** is for applications that read Agio Fit. The person compares it with their own Fit
-  Profile on their side. Your shop is not told the result.
-- **There is no app to install.** The code has no script, contacts no other site and asks your
-  customers nothing.
+- **The button** opens agiofit.org in a new tab, with this garment already in it. There your
+  customers open their Fit Profile, or type their measurements, and get a size with the reasons.
+  Then they come back to your page and choose it. Your shop is not told their measurements or the
+  answer.
+- **The file** is for applications that read Agio Fit.
+- **There is no app to install.** The code has no script, asks your customers nothing, and your
+  page contacts no other site.
 
 ## Before you start
 
@@ -37,7 +41,7 @@ Work on a copy of your theme: **Online Store**, then the menu of your theme, the
 2. In the menu at the top, choose **Products**, then your product template.
 3. In the product information section, click **Add block** and choose **Custom Liquid**.
 4. Paste the whole content of [`agio-fit.liquid`](agio-fit.liquid).
-5. Drag the block where you want it, for example under the description. Save.
+5. Drag the block where you want it, for example right under the sizes. Save.
 
 If you use more than one product template, repeat this step for each of them.
 
@@ -58,7 +62,14 @@ and the file does not.
 - **Units.** Centimetres or inches, as in your file. If a file mixes them, each cell says which.
 - **Your own measurement names.** Names that start with `x_` stay in the file and are not shown in
   the table.
-- **No download link.** Change `show_file = true` to `false` near the top of the code.
+- **What the button hands over.** Only the garment, the same data as the file. It travels after the
+  `#` of the address, a part that browsers do not send to any server. The new tab is not told which
+  shop it came from.
+- **The first answer takes a moment.** agiofit.org downloads about 6 MB the first time, because
+  the comparison runs on the customer's own device.
+- **No button.** Change `show_button = true` to `false` near the top of the code.
+- **No download link.** Change `show_file = true` to `false` in the same place. Applications then
+  no longer find the measurements on your page.
 - **Updates.** The code you pasted does not update itself. Its date is in the first lines: compare
   it with the one here, and paste the new version over the old one.
 - **To remove it,** delete the block. The field and its content stay in your products.
@@ -75,7 +86,10 @@ On 27 December 2026, on a temporary Shopify store with the Horizon theme, in Eng
 Chromium at phone and desktop size: the table was right, and the downloaded file held the same data
 as the original.
 
-**Not tested yet:** other themes, Safari, a store in Italian or French, and these instructions
+The button was tested on the same day with the page drawn by Shopify's template engine outside
+Shopify, in English, Italian and French.
+
+**Not tested yet:** the button on a Shopify store, other themes, Safari, a store in Italian or French, and these instructions
 followed by hand by a shop. If you try it, please
 [tell us what went wrong](https://github.com/agiofit/integrations/issues).
 

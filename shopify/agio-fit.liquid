@@ -3,10 +3,14 @@
   Version of 2026-12-27, for Cut Profiles v0.3.
   Reads one JSON metafield on the product: custom.agio_fit_cut_profile
   No app, no script, no request to any other site, and nothing asked of the shopper.
+  The button is a plain link. It opens agiofit.org in a new tab, with the garment after the # of the
+  address, a part that browsers do not send. The comparison happens there, on the shopper's side.
   The metafield name is this recipe's choice. It is not part of the Agio Fit specification.
   Licence: Apache 2.0. https://agiofit.org
 {%- endcomment -%}
 
+{%- comment -%} Set to false to leave out the button that opens the comparison. {%- endcomment -%}
+{%- assign show_button = true -%}
 {%- comment -%} Set to false to leave out the link that downloads the file. {%- endcomment -%}
 {%- assign show_file = true -%}
 
@@ -20,6 +24,9 @@
 {%- assign lang = request.locale.iso_code | slice: 0, 2 -%}
 {%- case lang -%}
 {%- when "it" -%}
+  {%- assign t_page = "https://agiofit.org/it/try/" -%}
+  {%- assign t_button = "Trova la mia taglia" -%}
+  {%- assign t_button_note = "Si apre agiofit.org in una scheda nuova. Le tue misure non arrivano al negozio." -%}
   {%- assign t_title = "Misure del capo" -%}
   {%- assign t_flat = "Misure del capo steso, non del corpo. Le larghezze vanno da un lato all’altro, non tutto intorno." -%}
   {%- assign t_round = "Misure del capo, non del corpo. Le larghezze sono prese tutto intorno." -%}
@@ -31,6 +38,9 @@
   {%- assign waist_lower = "sul bordo alto del cinturino, chiuso" -%}
   {%- assign hip_lower = "20 cm sotto il bordo alto del cinturino" -%}
 {%- when "fr" -%}
+  {%- assign t_page = "https://agiofit.org/fr/try/" -%}
+  {%- assign t_button = "Trouver ma taille" -%}
+  {%- assign t_button_note = "Ouvre agiofit.org dans un nouvel onglet. Vos mesures ne parviennent pas à la boutique." -%}
   {%- assign t_title = "Mesures du vêtement" -%}
   {%- assign t_flat = "Mesures du vêtement à plat, pas du corps. Les largeurs vont d’un bord à l’autre, pas tout autour." -%}
   {%- assign t_round = "Mesures du vêtement, pas du corps. Les largeurs sont prises tout autour." -%}
@@ -42,6 +52,9 @@
   {%- assign waist_lower = "en haut de la ceinture fermée" -%}
   {%- assign hip_lower = "20 cm sous le haut de la ceinture" -%}
 {%- else -%}
+  {%- assign t_page = "https://agiofit.org/try/" -%}
+  {%- assign t_button = "Find my size" -%}
+  {%- assign t_button_note = "Opens agiofit.org in a new tab. Your measurements do not reach the shop." -%}
   {%- assign t_title = "Garment measurements" -%}
   {%- assign t_flat = "The garment laid flat, not the body. Widths run from side to side, not all the way round." -%}
   {%- assign t_round = "The garment, not the body. Widths are taken all the way round." -%}
@@ -73,7 +86,13 @@
 .agio-fit th,.agio-fit td{border:0;border-top:1px solid;border-color:color-mix(in srgb,currentColor 20%,transparent);padding:.5em .35em;text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
 .agio-fit tr>:first-child{text-align:start;white-space:normal;min-width:6.5em;padding-inline-start:0}
 .agio-fit small{display:block;font-weight:400;opacity:.8}
+.agio-fit-button{display:inline-flex;align-items:center;gap:.6em;min-height:44px;box-sizing:border-box;padding:.5em 1.1em;border:1px solid;border-radius:6px;color:inherit;font-weight:600;text-decoration:none}
+.agio-fit-button+small{margin-top:.5em}
+.agio-fit-button svg{flex:none;width:1.6em;height:1.6em}
 </style>
+{%- if show_button %}
+<p class="agio-fit"><a class="agio-fit-button" href="{{ t_page }}#cut={{ cut | json | base64_url_safe_encode }}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 256 256" aria-hidden="true"><circle cx="128" cy="128" r="126" fill="#fff"/><circle cx="128" cy="128" r="82.5" fill="none" stroke="#8c2f45" stroke-width="15"/><circle cx="128" cy="128" r="40" fill="#1e2430"/></svg>{{ t_button }}</a><small>{{ t_button_note }}</small></p>
+{%- endif %}
 <details class="agio-fit">
   <summary>{{ t_title }}</summary>
   <p>{% if cut.measurement_method == "circumference" %}{{ t_round }}{% else %}{{ t_flat }}{% endif %}{% unless unit contains " " %} ({{ t_unit | escape }}){% endunless %}</p>

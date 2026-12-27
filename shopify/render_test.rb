@@ -11,14 +11,15 @@ module ShopifyJson
   def json(input) = JSON.generate(input)
 end
 
-RECIPE = Liquid::Template.parse(File.read("#{__dir__}/agio-fit.liquid", encoding: "UTF-8"), error_mode: :strict)
+SOURCE = File.read("#{__dir__}/agio-fit.liquid", encoding: "UTF-8")
+RECIPE = Liquid::Template.parse(SOURCE, error_mode: :strict)
 EXAMPLE = File.read("#{__dir__}/example-shirt.json", encoding: "UTF-8")
 
-def render(cut, language = "en")
+def render(cut, language = "en", recipe: RECIPE)
   field = cut ? { "agio_fit_cut_profile" => { "value" => cut } } : {}
   page = { "product" => { "handle" => "shirt", "metafields" => { "custom" => field } },
            "request" => { "locale" => { "iso_code" => language } } }
-  RECIPE.render!(page, filters: [ShopifyJson], strict_filters: true)
+  recipe.render!(page, filters: [ShopifyJson], strict_filters: true)
 end
 
 def shirt
@@ -26,6 +27,8 @@ def shirt
 end
 
 def rows(html) = html.scan('<th scope="row">').size
+
+def handed(html) = JSON.parse(html[/#cut=([^"]+)"/, 1].tr("-_", "+/").unpack1("m").force_encoding("UTF-8"))
 
 def downloaded(html) = JSON.parse(html[/base64,([^"]+)"/, 1].unpack1("m").force_encoding("UTF-8"))
 
@@ -44,7 +47,19 @@ check("one column for each size", html.scan('<th scope="col">').size == shirt["s
 check("the downloaded file is the one the shop pasted", downloaded(html) == shirt)
 check("decimals with a point in English", html.include?("<td>44.5</td>"))
 check("decimals with a comma in Italian", render(shirt, "it").include?("<td>44,5</td>"))
-check("no script, no image, no address of another site", html !~ /<script|<img|https?:/)
+check("no script and no image file", html !~ /<script|<img/)
+
+pages = { "en" => "https://agiofit.org/try/", "it" => "https://agiofit.org/it/try/", "fr" => "https://agiofit.org/fr/try/" }
+pages.each do |language, page|
+  addresses = render(shirt, language).scan(/[^"]*https?:[^"#]*/)
+  check("the only address of another site in #{language} is the button's", addresses == [page])
+end
+check("the button hands over the garment the shop pasted", handed(html) == shirt)
+check("the button tells the other page nothing about this one",
+      html.include?('target="_blank" rel="noopener noreferrer"'))
+
+without = Liquid::Template.parse(SOURCE.sub("show_button = true", "show_button = false"), error_mode: :strict)
+check("no button and no other address when it is turned off", render(shirt, recipe: without) !~ /https?:|#cut=/)
 
 check("nothing when the field is missing", render(nil).strip.empty?)
 check("nothing when the file has no sizes", render({ "sizes" => [] }).strip.empty?)
