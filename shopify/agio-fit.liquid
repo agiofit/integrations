@@ -1,0 +1,116 @@
+{%- comment -%}
+  Agio Fit: garment measurements on a product page, from a Cut Profile.
+  Version of 2026-12-27, for Cut Profiles v0.3.
+  Reads one JSON metafield on the product: custom.agio_fit_cut_profile
+  No app, no script, no request to any other site, and nothing asked of the shopper.
+  The metafield name is this recipe's choice. It is not part of the Agio Fit specification.
+  Licence: Apache 2.0. https://agiofit.org
+{%- endcomment -%}
+
+{%- comment -%} Set to false to leave out the link that downloads the file. {%- endcomment -%}
+{%- assign show_file = true -%}
+
+{%- assign item = closest.product | default: product -%}
+{%- assign cut = item.metafields.custom.agio_fit_cut_profile.value -%}
+{%- if cut.sizes.size > 0 -%}
+
+{%- assign lower = false -%}
+{%- if cut.category == "trousers" or cut.category == "jeans" or cut.category == "skirts" -%}{%- assign lower = true -%}{%- endif -%}
+
+{%- assign lang = request.locale.iso_code | slice: 0, 2 -%}
+{%- case lang -%}
+{%- when "it" -%}
+  {%- assign t_title = "Misure del capo" -%}
+  {%- assign t_flat = "Misure del capo steso, non del corpo. Le larghezze vanno da un lato all’altro, non tutto intorno." -%}
+  {%- assign t_round = "Misure del capo, non del corpo. Le larghezze sono prese tutto intorno." -%}
+  {%- assign t_size = "Taglia" -%}
+  {%- assign t_file = "Scarica queste misure" -%}
+  {%- assign t_file_note = "File per le applicazioni che leggono Agio Fit." -%}
+  {%- assign t_in = "pollici" -%}
+  {%- assign rows = "neck_circumference=Collo=giro intero, a collo aperto|shoulder_width=Spalle=da cucitura a cucitura, sul dietro|chest_width=Torace=2 cm sotto il giromanica|waist_width=Vita=nel punto più stretto, o a metà se il capo è dritto|hip_width=Fianchi=all’orlo|sleeve_length=Manica=dalla cucitura della spalla al fondo|sleeve_width=Larghezza manica=nel punto più largo sotto il giromanica|cuff_width=Polsino=chiuso|back_length=Lunghezza dietro=dalla cucitura del collo all’orlo, lungo il centro|front_length=Lunghezza davanti=dal punto più alto della spalla all’orlo|front_rise=Cavallo davanti=dalla cucitura del cavallo al bordo alto del cinturino|back_rise=Cavallo dietro=dalla cucitura del cavallo al bordo alto del cinturino|thigh_width=Coscia=una gamba, all’altezza del cavallo|knee_width=Ginocchio=una gamba, a metà dell’interno gamba|calf_width=Polpaccio=una gamba, nel punto più largo sotto il ginocchio|inseam=Interno gamba=dal cavallo al fondo|outseam=Esterno gamba=dal bordo alto del cinturino al fondo|hem_width=Fondo=apertura in basso" -%}
+  {%- assign waist_lower = "sul bordo alto del cinturino, chiuso" -%}
+  {%- assign hip_lower = "20 cm sotto il bordo alto del cinturino" -%}
+{%- when "fr" -%}
+  {%- assign t_title = "Mesures du vêtement" -%}
+  {%- assign t_flat = "Mesures du vêtement à plat, pas du corps. Les largeurs vont d’un bord à l’autre, pas tout autour." -%}
+  {%- assign t_round = "Mesures du vêtement, pas du corps. Les largeurs sont prises tout autour." -%}
+  {%- assign t_size = "Taille" -%}
+  {%- assign t_file = "Télécharger ces mesures" -%}
+  {%- assign t_file_note = "Fichier pour les applications qui lisent Agio Fit." -%}
+  {%- assign t_in = "pouces" -%}
+  {%- assign rows = "neck_circumference=Col=tour complet, col ouvert|shoulder_width=Épaules=de couture à couture, dans le dos|chest_width=Poitrine=2 cm sous l’emmanchure|waist_width=Largeur à la taille=au point le plus étroit, ou à mi-hauteur si le vêtement est droit|hip_width=Hanches=à l’ourlet|sleeve_length=Manche=de la couture d’épaule au bas|sleeve_width=Largeur de manche=au point le plus large sous l’emmanchure|cuff_width=Poignet=fermé|back_length=Longueur dos=de la couture du col à l’ourlet, au milieu|front_length=Longueur devant=du point le plus haut de l’épaule à l’ourlet|front_rise=Montant devant=de la couture de fourche au haut de la ceinture|back_rise=Montant dos=de la couture de fourche au haut de la ceinture|thigh_width=Cuisse=une jambe, au niveau de la fourche|knee_width=Genou=une jambe, à mi-hauteur de l’entrejambe|calf_width=Mollet=une jambe, au point le plus large sous le genou|inseam=Entrejambe=de la fourche au bas|outseam=Longueur extérieure=du haut de la ceinture au bas|hem_width=Bas=ouverture du bas" -%}
+  {%- assign waist_lower = "en haut de la ceinture fermée" -%}
+  {%- assign hip_lower = "20 cm sous le haut de la ceinture" -%}
+{%- else -%}
+  {%- assign t_title = "Garment measurements" -%}
+  {%- assign t_flat = "The garment laid flat, not the body. Widths run from side to side, not all the way round." -%}
+  {%- assign t_round = "The garment, not the body. Widths are taken all the way round." -%}
+  {%- assign t_size = "Size" -%}
+  {%- assign t_file = "Download these measurements" -%}
+  {%- assign t_file_note = "A file for applications that read Agio Fit." -%}
+  {%- assign t_in = "inches" -%}
+  {%- assign rows = "neck_circumference=Collar=the whole way round, collar open|shoulder_width=Shoulders=seam to seam, across the back|chest_width=Chest=2 cm below the armhole|waist_width=Waist=at the narrowest point, or halfway down if it is straight|hip_width=Hips=at the hem|sleeve_length=Sleeve=from the shoulder seam to the end|sleeve_width=Sleeve width=at the widest point below the armhole|cuff_width=Cuff=fastened|back_length=Back length=from the collar seam to the hem, along the centre|front_length=Front length=from the highest point of the shoulder to the hem|front_rise=Front rise=from the crotch seam to the top of the waistband|back_rise=Back rise=from the crotch seam to the top of the waistband|thigh_width=Thigh=one leg, level with the crotch|knee_width=Knee=one leg, halfway down the inseam|calf_width=Calf=one leg, at the widest point below the knee|inseam=Inseam=from the crotch to the bottom|outseam=Outseam=from the top of the waistband to the bottom|hem_width=Hem=the opening at the bottom" -%}
+  {%- assign waist_lower = "at the top of the waistband, fastened" -%}
+  {%- assign hip_lower = "20 cm below the top of the waistband" -%}
+{%- endcase -%}
+{%- assign rows = rows | split: "|" -%}
+
+{%- comment -%} One unit for the whole table goes above it; two units go in the cells. {%- endcomment -%}
+{%- assign units = "" -%}
+{%- for size in cut.sizes -%}{%- for pair in size.finished_measurements -%}
+  {%- unless units contains pair.last.unit -%}{%- assign units = units | append: pair.last.unit | append: " " -%}{%- endunless -%}
+{%- endfor -%}{%- endfor -%}
+{%- assign unit = units | strip -%}
+{%- assign t_unit = unit -%}
+{%- if unit == "in" -%}{%- assign t_unit = t_in -%}{%- endif -%}
+
+<style>
+.agio-fit{margin:1em 0}
+.agio-fit summary{cursor:pointer;font-weight:600;padding:.5em 0}
+.agio-fit-scroll{overflow-x:auto}
+.agio-fit table{border-collapse:collapse;width:100%;font:inherit}
+.agio-fit p{margin:0 0 .75em}
+.agio-fit th,.agio-fit td{border:0;border-top:1px solid;border-color:color-mix(in srgb,currentColor 20%,transparent);padding:.5em .35em;text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
+.agio-fit tr>:first-child{text-align:start;white-space:normal;min-width:6.5em;padding-inline-start:0}
+.agio-fit small{display:block;font-weight:400;opacity:.8}
+</style>
+<details class="agio-fit">
+  <summary>{{ t_title }}</summary>
+  <p>{% if cut.measurement_method == "circumference" %}{{ t_round }}{% else %}{{ t_flat }}{% endif %}{% unless unit contains " " %} ({{ t_unit | escape }}){% endunless %}</p>
+  <div class="agio-fit-scroll" role="region" aria-label="{{ t_title }}" tabindex="0">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">{{ t_size }}</th>
+          {%- for size in cut.sizes %}
+          <th scope="col">{{ size.size_label | escape }}</th>
+          {%- endfor %}
+        </tr>
+      </thead>
+      <tbody>
+      {%- for row in rows -%}
+        {%- assign part = row | split: "=" -%}
+        {%- assign key = part[0] -%}
+        {%- assign how = part[2] -%}
+        {%- if lower and key == "waist_width" -%}{%- assign how = waist_lower -%}{%- endif -%}
+        {%- if lower and key == "hip_width" -%}{%- assign how = hip_lower -%}{%- endif -%}
+        {%- assign found = false -%}
+        {%- for size in cut.sizes -%}{%- if size.finished_measurements[key] -%}{%- assign found = true -%}{%- break -%}{%- endif -%}{%- endfor -%}
+        {%- if found %}
+        <tr>
+          <th scope="row">{{ part[1] }}<small>{{ how }}</small></th>
+          {%- for size in cut.sizes -%}
+            {%- assign m = size.finished_measurements[key] %}
+          <td>{% if m %}{% if lang == "it" or lang == "fr" %}{{ m.value | replace: ".", "," }}{% else %}{{ m.value }}{% endif %}{% if unit contains " " %} {{ m.unit | escape }}{% endif %}{% endif %}</td>
+          {%- endfor %}
+        </tr>
+        {%- endif -%}
+      {%- endfor %}
+      </tbody>
+    </table>
+  </div>
+  {%- if show_file %}
+  <p style="margin-top:.75em"><a download="{{ item.handle | default: 'garment' | escape }}.cut-profile.json" href="data:application/json;base64,{{ cut | json | base64_encode }}">{{ t_file }}</a><small>{{ t_file_note }}</small></p>
+  {%- endif %}
+</details>
+{%- endif -%}

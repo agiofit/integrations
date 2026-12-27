@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+      - name: Names and example against the published schema
+        run: |
+          pip install jsonschema
+          python check.py
+      - name: The recipe, rendered with Shopify's template engine
+        run: |
+          gem install liquid -v 5.14.1
+          ruby shopify/render_test.rb
