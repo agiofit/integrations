@@ -55,6 +55,11 @@ pages.each do |language, page|
   check("the only address of another site in #{language} is the button's", addresses == [page])
 end
 check("the button hands over the garment the shop pasted", handed(html) == shirt)
+single = shirt { |cut| cut["sizes"] = cut["sizes"].first(1) }
+{ "en" => "Will it fit me?", "it" => "Mi va bene?", "fr" => "Est-ce qu’il me va ?" }.each do |language, question|
+  check("a garment in one size asks if it fits, in #{language}", render(single, language).include?("</svg>#{question}</a>"))
+end
+check("a garment in more sizes asks which one", html.include?("</svg>Find my size</a>"))
 check("the button tells the other page nothing about this one",
       html.include?('target="_blank" rel="noopener noreferrer"'))
 

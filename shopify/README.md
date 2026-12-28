@@ -62,6 +62,8 @@ and the file does not.
 - **Units.** Centimetres or inches, as in your file. If a file mixes them, each cell says which.
 - **Your own measurement names.** Names that start with `x_` stay in the file and are not shown in
   the table.
+- **One-off garments.** When the file has one size only, as for second-hand clothes, the button says
+  *Will it fit me?* and the answer is about that garment, zone by zone.
 - **What the button hands over.** Only the garment, the same data as the file. It travels after the
   `#` of the address, a part that browsers do not send to any server. The new tab is not told which
   shop it came from.

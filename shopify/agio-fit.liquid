@@ -1,6 +1,6 @@
 {%- comment -%}
   Agio Fit: garment measurements on a product page, from a Cut Profile.
-  Version of 2026-12-27, for Cut Profiles v0.3.
+  Version of 2026-12-28, for Cut Profiles v0.3.
   Reads one JSON metafield on the product: custom.agio_fit_cut_profile
   No app, no script, no request to any other site, and nothing asked of the shopper.
   The button is a plain link. It opens agiofit.org in a new tab, with the garment after the # of the
@@ -26,6 +26,7 @@
 {%- when "it" -%}
   {%- assign t_page = "https://agiofit.org/it/try/" -%}
   {%- assign t_button = "Trova la mia taglia" -%}
+  {%- assign t_button_one = "Mi va bene?" -%}
   {%- assign t_button_note = "Si apre agiofit.org in una scheda nuova. Le tue misure non arrivano al negozio." -%}
   {%- assign t_title = "Misure del capo" -%}
   {%- assign t_flat = "Misure del capo steso, non del corpo. Le larghezze vanno da un lato all’altro, non tutto intorno." -%}
@@ -40,6 +41,7 @@
 {%- when "fr" -%}
   {%- assign t_page = "https://agiofit.org/fr/try/" -%}
   {%- assign t_button = "Trouver ma taille" -%}
+  {%- assign t_button_one = "Est-ce qu’il me va ?" -%}
   {%- assign t_button_note = "Ouvre agiofit.org dans un nouvel onglet. Vos mesures ne parviennent pas à la boutique." -%}
   {%- assign t_title = "Mesures du vêtement" -%}
   {%- assign t_flat = "Mesures du vêtement à plat, pas du corps. Les largeurs vont d’un bord à l’autre, pas tout autour." -%}
@@ -54,6 +56,7 @@
 {%- else -%}
   {%- assign t_page = "https://agiofit.org/try/" -%}
   {%- assign t_button = "Find my size" -%}
+  {%- assign t_button_one = "Will it fit me?" -%}
   {%- assign t_button_note = "Opens agiofit.org in a new tab. Your measurements do not reach the shop." -%}
   {%- assign t_title = "Garment measurements" -%}
   {%- assign t_flat = "The garment laid flat, not the body. Widths run from side to side, not all the way round." -%}
@@ -67,6 +70,9 @@
   {%- assign hip_lower = "20 cm below the top of the waistband" -%}
 {%- endcase -%}
 {%- assign rows = rows | split: "|" -%}
+
+{%- comment -%} A garment in one size only, as second-hand ones are, has no size to find. {%- endcomment -%}
+{%- if cut.sizes.size == 1 -%}{%- assign t_button = t_button_one -%}{%- endif -%}
 
 {%- comment -%} One unit for the whole table goes above it; two units go in the cells. {%- endcomment -%}
 {%- assign units = "" -%}
