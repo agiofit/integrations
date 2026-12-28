@@ -40,7 +40,8 @@ Work on a copy of your theme: **Online Store**, then the menu of your theme, the
 1. Go to **Online Store** and click **Edit theme**.
 2. In the menu at the top, choose **Products**, then your product template.
 3. In the product information section, click **Add block** and choose **Custom Liquid**.
-4. Paste the whole content of [`agio-fit.liquid`](agio-fit.liquid).
+4. Open [`agio-fit.liquid`](agio-fit.liquid), copy the whole file with the copy button above the
+   code, and paste it into the block.
 5. Drag the block where you want it, for example right under the sizes. Save.
 
 If you use more than one product template, repeat this step for each of them.
@@ -91,8 +92,8 @@ as the original.
 The button was tested on the same day with the page drawn by Shopify's template engine outside
 Shopify, in English, Italian and French.
 
-**Not tested yet:** the button on a Shopify store, other themes, Safari, a store in Italian or French, and these instructions
-followed by hand by a shop. If you try it, please
+**Not tested yet:** the button on a Shopify store, other themes, Safari, a store in Italian or
+French, and these instructions followed by hand by a shop. If you try it, please
 [tell us what went wrong](https://github.com/agiofit/integrations/issues).
 
 The name of the field is a choice of this recipe. The Agio Fit specification does not say how a
