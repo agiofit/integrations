@@ -37,6 +37,7 @@
   {%- assign t_in = "pollici" -%}
   {%- assign rows = "neck_circumference=Collo=giro intero, a collo aperto|shoulder_width=Spalle=da cucitura a cucitura, sul dietro|chest_width=Torace=2 cm sotto il giromanica|waist_width=Vita=nel punto più stretto, o a metà se il capo è dritto|hip_width=Fianchi=all’orlo|sleeve_length=Manica=dalla cucitura della spalla al fondo|sleeve_width=Larghezza manica=nel punto più largo sotto il giromanica|cuff_width=Polsino=chiuso|back_length=Lunghezza dietro=dalla cucitura del collo all’orlo, lungo il centro|front_length=Lunghezza davanti=dal punto più alto della spalla all’orlo|front_rise=Cavallo davanti=dalla cucitura del cavallo al bordo alto del cinturino|back_rise=Cavallo dietro=dalla cucitura del cavallo al bordo alto del cinturino|thigh_width=Coscia=una gamba, all’altezza del cavallo|knee_width=Ginocchio=una gamba, a metà dell’interno gamba|calf_width=Polpaccio=una gamba, nel punto più largo sotto il ginocchio|inseam=Interno gamba=dal cavallo al fondo|outseam=Esterno gamba=dal bordo alto del cinturino al fondo|hem_width=Fondo=apertura in basso" -%}
   {%- assign waist_lower = "sul bordo alto del cinturino, chiuso" -%}
+  {%- assign waist_jacket = "all’altezza del bottone che si porta chiuso" -%}
   {%- assign hip_lower = "20 cm sotto il bordo alto del cinturino" -%}
 {%- when "fr" -%}
   {%- assign t_page = "https://agiofit.org/fr/try/" -%}
@@ -52,6 +53,7 @@
   {%- assign t_in = "pouces" -%}
   {%- assign rows = "neck_circumference=Col=tour complet, col ouvert|shoulder_width=Épaules=de couture à couture, dans le dos|chest_width=Poitrine=2 cm sous l’emmanchure|waist_width=Largeur à la taille=au point le plus étroit, ou à mi-hauteur si le vêtement est droit|hip_width=Hanches=à l’ourlet|sleeve_length=Manche=de la couture d’épaule au bas|sleeve_width=Largeur de manche=au point le plus large sous l’emmanchure|cuff_width=Poignet=fermé|back_length=Longueur dos=de la couture du col à l’ourlet, au milieu|front_length=Longueur devant=du point le plus haut de l’épaule à l’ourlet|front_rise=Montant devant=de la couture de fourche au haut de la ceinture|back_rise=Montant dos=de la couture de fourche au haut de la ceinture|thigh_width=Cuisse=une jambe, au niveau de la fourche|knee_width=Genou=une jambe, à mi-hauteur de l’entrejambe|calf_width=Mollet=une jambe, au point le plus large sous le genou|inseam=Entrejambe=de la fourche au bas|outseam=Longueur extérieure=du haut de la ceinture au bas|hem_width=Bas=ouverture du bas" -%}
   {%- assign waist_lower = "en haut de la ceinture fermée" -%}
+  {%- assign waist_jacket = "à la hauteur du bouton que l’on porte fermé" -%}
   {%- assign hip_lower = "20 cm sous le haut de la ceinture" -%}
 {%- else -%}
   {%- assign t_page = "https://agiofit.org/try/" -%}
@@ -67,6 +69,7 @@
   {%- assign t_in = "inches" -%}
   {%- assign rows = "neck_circumference=Collar=the whole way round, collar open|shoulder_width=Shoulders=seam to seam, across the back|chest_width=Chest=2 cm below the armhole|waist_width=Waist=at the narrowest point, or halfway down if it is straight|hip_width=Hips=at the hem|sleeve_length=Sleeve=from the shoulder seam to the end|sleeve_width=Sleeve width=at the widest point below the armhole|cuff_width=Cuff=fastened|back_length=Back length=from the collar seam to the hem, along the centre|front_length=Front length=from the highest point of the shoulder to the hem|front_rise=Front rise=from the crotch seam to the top of the waistband|back_rise=Back rise=from the crotch seam to the top of the waistband|thigh_width=Thigh=one leg, level with the crotch|knee_width=Knee=one leg, halfway down the inseam|calf_width=Calf=one leg, at the widest point below the knee|inseam=Inseam=from the crotch to the bottom|outseam=Outseam=from the top of the waistband to the bottom|hem_width=Hem=the opening at the bottom" -%}
   {%- assign waist_lower = "at the top of the waistband, fastened" -%}
+  {%- assign waist_jacket = "level with the button worn closed" -%}
   {%- assign hip_lower = "20 cm below the top of the waistband" -%}
 {%- endcase -%}
 {%- assign rows = rows | split: "|" -%}
@@ -118,6 +121,7 @@
         {%- assign key = part[0] -%}
         {%- assign how = part[2] -%}
         {%- if lower and key == "waist_width" -%}{%- assign how = waist_lower -%}{%- endif -%}
+        {%- if cut.category == "tailoring" and key == "waist_width" -%}{%- assign how = waist_jacket -%}{%- endif -%}
         {%- if lower and key == "hip_width" -%}{%- assign how = hip_lower -%}{%- endif -%}
         {%- assign found = false -%}
         {%- for size in cut.sizes -%}{%- if size.finished_measurements[key] -%}{%- assign found = true -%}{%- break -%}{%- endif -%}{%- endfor -%}

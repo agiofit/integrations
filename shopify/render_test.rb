@@ -82,6 +82,8 @@ check("the unit above the table when there is one", html.include?("(cm)</p>"))
 
 trousers = shirt { |cut| cut["category"] = "trousers" }
 check("the waist of trousers is taken at the waistband", render(trousers).include?("at the top of the waistband"))
+jacket = shirt { |cut| cut["category"] = "tailoring" }
+check("the waist of a jacket is taken at the button", render(jacket).include?("level with the button worn closed") && !render(jacket).include?("at the narrowest point"))
 
 round = shirt { |cut| cut["measurement_method"] = "circumference" }
 check("widths taken all the way round say so", render(round).include?("taken all the way round"))
